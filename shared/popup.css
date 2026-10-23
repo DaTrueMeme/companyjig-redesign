@@ -1,0 +1,217 @@
+/* Shared popup system — see /shared/popup.js */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em;
+
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.popup-overlay.open {
+    opacity: 1;
+}
+
+body.popup-open {
+    overflow: hidden;
+}
+
+.popup {
+    position: relative;
+    width: 50vw;
+    height: 50vh;
+    min-width: 280px;
+    min-height: 220px;
+    max-width: 100%;
+    max-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #322f79;
+    background-image: linear-gradient(#ffffff10, #ffffff10);
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    box-shadow: 0px 6px 0px #40319b, 0px 20px 30px rgba(0, 0, 0, 0.45);
+
+    padding: 1.75em;
+    color: white;
+
+    transform: scale(0.92) translateY(10px);
+    opacity: 0;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.popup-overlay.open .popup {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.popup-close {
+    position: absolute;
+    top: 0.9em;
+    right: 0.9em;
+    width: 2em;
+    height: 2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #ffffff15;
+    border: 1px solid #ffffff25;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.popup-close:hover {
+    background-color: #9b3131;
+    transform: scale(1.2);
+}
+
+.popup-close svg {
+    width: 1em;
+    height: 1em;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0.5em;
+    gap: 1em;
+}
+
+.popup-icon {
+    flex-shrink: 0;
+    width: 4em;
+    height: 4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-icon svg,
+.popup-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.popup-title {
+    font-family: 'Superchibby';
+    text-transform: uppercase;
+    font-size: 4em;
+    text-shadow: 4px 4px 0px #000;
+}
+
+.popup-text {
+    font-size: 1.1em;
+    line-height: 1.5em;
+    opacity: 0.9;
+    margin-bottom: 1em;
+}
+
+.popup-items {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6em;
+    padding-right: 0.25em;
+    margin-top: auto;
+}
+
+.popup-item {
+    --item-color: #4a46b7;
+
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 3em;
+
+    background-color: #ffffff10;
+    border: 1px solid #ffffff20;
+    border-bottom: 4px solid var(--item-color);
+    border-radius: 8px;
+    padding: 0.7em 0.9em;
+
+    color: white;
+    text-shadow: 0px 1px 0px #000;
+    font: inherit;
+    font-size: 1.5em;
+    text-align: center;
+    cursor: pointer;
+
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.popup-item:hover,
+.popup-item:focus-visible {
+    background-color: var(--item-color);
+    transform: translateY(-4px);
+    box-shadow: 0px 5px 0px #00000030;
+    outline: 1px solid #ffffff30;
+}
+
+.popup-item-icon {
+    flex-shrink: 0;
+    width: 1.4em;
+    height: 1.4em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--item-color);
+}
+
+.popup-item:hover .popup-item-icon,
+.popup-item:focus-visible .popup-item-icon {
+    color: white;
+}
+
+.popup-item-icon svg,
+.popup-item-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.popup-item-title {
+    font-weight: bold;
+    font-size: 0.95em;
+}
+
+@media screen and (max-width: 1000px) {
+    .popup-item {
+        min-width: 1em;
+        font-size: 1em;
+    }
+    .popup-text {
+        font-size: 0.95em;
+    }
+}
+@media screen and (max-width: 700px) {
+    .popup {
+        padding: 1.25em;
+    }
+
+    .popup-title {
+        font-size: 1.25em;
+    }
+
+    .popup-icon {
+        width: 1.8em;
+        height: 1.8em;
+    }
+}

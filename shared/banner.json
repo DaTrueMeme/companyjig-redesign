@@ -1,0 +1,10 @@
+{
+    "enabled": true,
+    "backgroundColor": "#379b31",
+    "textColor": "#ffffff",
+    "icon": {
+        "type": "img",
+        "src": "/assets/funny/ManeaterHappy.png"
+    },
+    "text": "Welcome to the Company Jig website redesign! Enjoy the new look and feel!"
+}

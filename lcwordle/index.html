@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/shared/cards.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <script src="/shared/popup.js" defer></script>
+    <link rel="stylesheet" href="/shared/popup.css">
+    <script src="/shared/layout.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/party-js@latest/bundle/party.min.js"></script>
+    <link rel="icon" type="image/png" href="/assets/fav.png">
+    <title>Company Jig - LCWordle</title>
+</head>
+<body>
+
+    <div id="site-header"></div>
+
+    <main>
+        <img class="title-logo" src="assets/title.png">
+        <div id="game">
+            <div class="user-inputs">
+                <div class="inputDiv">
+                    <button id="newRoundButton" style="display:none;">New Round</button>
+                    <div class="combobox" id="guessCombobox">
+                        <input type="text" id="guessInput" role="combobox" aria-expanded="false"
+                            aria-controls="guessListbox" aria-autocomplete="list" autocomplete="off"
+                            placeholder="Guess an item..." />
+                        <div class="listbox" role="listbox" id="guessListbox" tabindex="-1"></div>
+                    </div>
+                    <button id="guessButton">Guess</button>
+                </div>
+                
+                <section class="panel" id="settingsPanel">
+                    <h2 class="panel-title">
+                        <svg fill="#fff" xmlns="http://www.w3.org/2000/svg" id="mdi-cog" viewBox="0 0 24 24"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" /></svg>
+                        Settings
+                    </h2>
+
+                    <div class="endlessToggleDiv">
+                        <label class="endlessToggleLabel toggle">
+                            Endless Mode
+                            <input type="checkbox" id="endlessToggle">
+                            <span class="track"><span class="thumb"></span></span>
+                        </label>
+                        <label class="playSoundsLabel toggle">
+                            Play Sounds
+                            <input type="checkbox" id="playSounds">
+                            <span class="track"><span class="thumb"></span></span>
+                        </label>
+                    </div>
+
+                    <div class="modeSelectDiv">
+                        <label id="modeSelectLabel">Current mode (saved):</label>
+                        <div class="dropdown-area">
+                            <div class="dropdown" id="modeDropdown" data-open="false">
+                                <button class="trigger" type="button" id="modeTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="modeSelectLabel modeLabel">
+                                    <span id="modeLabel"></span>
+                                    <svg class="chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="listbox" role="listbox" id="modeListbox" tabindex="-1" aria-labelledby="modeSelectLabel"></div>
+                            </div>
+                            <p class="modeDescription" id="modeDescription"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel" id="statsPanel">
+                    <h2 class="panel-title">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#fff"><path d="M275-274h90v-206h-90v206Zm320 0h90v-408h-90v408Zm-160 0h90v-125h-90v125Zm0-206h90v-90h-90v90ZM212-76q-57.12 0-96.56-39.44Q76-154.88 76-212v-536q0-57.13 39.44-96.56Q154.88-884 212-884h536q57.13 0 96.56 39.44Q884-805.13 884-748v536q0 57.12-39.44 96.56Q805.13-76 748-76H212Z"/></svg>
+                        Stats
+                    </h2>
+
+                    <div class="statsGrid">
+                        <div class="statItem" id="streakDisplay"></div>
+                        <div class="statItem" id="guessCount">Guesses remaining: 5</div>
+                        <div class="statItem" id="nextReset"></div>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="game-table">
+                <table id="resultsTable" style="display:none;">
+                    <thead>
+                        <tr id="tableHeaderRow"></tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+    
+                <div id="message"></div>
+            </div>
+        </div>
+        <div class="note">
+            <p>Created by DaTrueMeme</p>
+            <p>Inspired by Burstwoo's <a class="link" target="_blank" href="https://lcwordle.com">LC Wordle</a></p>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+main {
+    grid-area: main;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2em;
+
+    border-bottom: 5px solid #40319b;
+}
+
+.title-logo {
+    margin-top: 2em;
+    width: 40vw;
+    opacity: 0;
+    animation: element-fadein 0.5s ease-in-out forwards;
+}
+
+.team-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    margin: 2em 0;
+
+    width: 90%;
+}
+
+.team-card {
+    text-align: center;
+
+    background-color: #ffffff10;
+    border: 1px solid #ffffff20;
+    border-radius: 10px;
+    padding: 1.2em 1.5em;
+
+    flex: 1 1 250px;
+    max-width: 300px;
+    min-width: 0;
+    height: auto;
+
+    position: relative;
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 0.4s ease-out, box-shadow 0.25s ease, backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease-out;
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+.team-card:hover {
+    transition: transform 0.1s ease-out, box-shadow 0.25s ease, backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease-out;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.team-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.team-card:hover::after {
+    opacity: 1;
+}
+
+.team-card .team-name {
+    opacity: 0;
+    animation: element-fadein 0.5s ease-in-out forwards;
+}
+
+.team-pfp {
+    width: 10vw;
+    height: auto;
+    object-fit: cover;
+
+    border-radius: 1em;
+
+    margin-bottom: 1em;
+
+    transition: border-radius 0.25s ease-out;
+}
+.team-pfp:hover {
+    border-radius: 0;
+}
+
+.team-name {
+    font-weight: bold;
+}
+
+.aliases {
+    font-size: 0.6em;
+    margin-bottom: 0.75em;
+    color: #c4c4c4;
+}
+
+.aliases code {
+    font-size: 1.25em;
+    color: #ffffff;
+}
+
+.team-roles {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.team-roles li {
+    font-size: 0.8em;
+}
+
+.team-socials {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 1em;
+
+    margin-top: 1em;
+}
+
+.team-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    list-style: none;
+    background: #fff;
+    padding: 0.25em;
+    border-radius: 50%;
+
+    width: 2em;
+    height: 2em;
+
+    transition: transform 0.15s ease, filter 0.15s ease, border-radius 0.15s ease;
+}
+.team-social:hover {
+    transform: scale(1.1) translateY(-2px);
+    filter: drop-shadow(0px 2px 0px #b23530);
+    border-radius: 25%;
+}
+
+.team-social svg, .team-social img {
+    width: 20px;
+    height: 20px;
+
+    transform: translateY(1.5px);
+}
+
+@keyframes element-fadein {
+    from {
+        transform: translateY(-4px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 1000px) {
+    .title-logo {
+        width: 90vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team-card {
+        transform: none;
+    }
+}
