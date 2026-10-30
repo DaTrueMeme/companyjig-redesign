@@ -1,25 +1,3 @@
-/* Shared popup system — see /shared/popup.css
- *
- * Usage:
- *   const popup = Popup.open({
- *       icon: '<svg ...>...</svg>',      // SVG string, or an image URL
- *       title: "Are you sure?",
- *       text: "This will do a thing.",
- *       items: [
- *           {
- *               icon: '<svg ...>...</svg>',  // SVG string, or an image URL
- *               title: "Confirm",
- *               color: "#4a46b7",
- *               onClick: (popup) => { ... },  // optional
- *               closeOnClick: true            // optional, defaults to true
- *           },
- *           ...
- *       ],
- *       onClose: () => { ... }            // optional
- *   });
- *
- *   popup.close();
- */
 const Popup = (() => {
     function isSvgString(value) {
         return typeof value === "string" && value.trim().startsWith("<svg");
@@ -142,7 +120,6 @@ const Popup = (() => {
             overlay.classList.remove("open");
 
             overlay.addEventListener("transitionend", () => overlay.remove(), { once: true });
-            // Fallback in case no transition runs (e.g. reduced motion)
             setTimeout(() => overlay.remove(), 250);
 
             document.body.classList.remove("popup-open");

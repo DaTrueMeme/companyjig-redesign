@@ -73,16 +73,14 @@
 
     setActiveLink();
 
-    // ---- Site banner (config lives in /shared/banner.json) ----
     const BANNER_DISMISS_KEY = 'site-banner-dismissed';
 
-    // Storage can throw (private mode, blocked cookies), so never let it break the page
     function getDismissedBannerText() {
         try { return localStorage.getItem(BANNER_DISMISS_KEY); } catch (e) { return null; }
     }
 
     function setDismissedBannerText(text) {
-        try { localStorage.setItem(BANNER_DISMISS_KEY, text); } catch (e) { /* dismiss just won't persist */ }
+        try { localStorage.setItem(BANNER_DISMISS_KEY, text); } catch (e) { }
     }
 
     function buildBannerIcon(icon) {
@@ -95,7 +93,6 @@
         const type = icon.type || (icon.svg ? 'svg' : 'img');
 
         if (type === 'svg' && icon.svg) {
-            // Parse as HTML so the <svg> doesn't need an xmlns, and only keep the <svg> element itself
             const svg = new DOMParser().parseFromString(icon.svg, 'text/html').querySelector('svg');
             if (!svg) return null;
             wrap.appendChild(document.importNode(svg, true));
@@ -147,12 +144,10 @@
 
             const data = await res.json();
             if (!data || data.enabled === false || !data.text) return;
-            if (getDismissedBannerText() === data.text) return; // dismissed; a changed text shows it again
+            if (getDismissedBannerText() === data.text) return;
 
             document.body.prepend(buildBanner(data));
-        } catch (e) {
-            // Missing or malformed banner.json: just don't show a banner
-        }
+        } catch (e) { }
     }
 
     loadBanner();
