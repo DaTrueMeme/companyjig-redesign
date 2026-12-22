@@ -64,6 +64,28 @@ function initApp() {
     setupModeDropdown();
     setupGuessCombobox();
 
+    if (!localStorage.getItem("warningPopup")) {
+        Popup.open({
+            icon: "/assets/Mike_Schooney.png",
+            title: "You! Employee!",
+            text: "Some of the entries do not have icons made for them yet, so expect a few missing!",
+            items: [
+                {
+                    icon: '',
+                    title: "Got it boss!",
+                    color: "#46b75f",
+                },
+                {
+                    icon: '',
+                    title: "Understood!",
+                    color: "#46b75f",
+                }
+            ]
+        });
+
+        localStorage.setItem("warningPopup", "true");
+    }
+
     document.getElementById("endlessToggle").addEventListener("change", (e) => {
         endlessMode = e.target.checked;
         localStorage.setItem("endless-mode", endlessMode ? "true" : "false");

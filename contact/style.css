@@ -78,6 +78,10 @@ main {
     color: #c9661f;
 }
 
+.learn-more {
+    color: #b23530;
+    font-weight: bold;
+}
 
 @media (max-width: 800px) {
     main {

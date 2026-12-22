@@ -36,7 +36,7 @@ main {
     padding: 1.2em 1.5em;
 
     flex: 1 1 250px;
-    max-width: 300px;
+    max-width: 350px;
     min-width: 0;
     height: auto;
 
@@ -76,18 +76,33 @@ main {
 }
 
 .team-pfp {
-    width: 10vw;
+    width: 15vw;
     height: auto;
     object-fit: cover;
-
     border-radius: 1em;
-
     margin-bottom: 1em;
 
-    transition: border-radius 0.25s ease-out;
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out, border-radius 0.25s ease-out;
 }
-.team-pfp:hover {
-    border-radius: 0;
+
+.team-card:hover .team-pfp {
+    transform:
+        perspective(500px)
+        translate(
+            calc(var(--px, 0) * 8px),
+            calc(var(--py, 0) * 8px - 8px)
+        )
+        rotateX(calc(var(--py, 0) * -14deg))
+        rotateY(calc(var(--px, 0) * 14deg))
+        scale(1.08);
+
+    box-shadow:
+        calc(var(--px, 0) * -10px)
+        calc(var(--py, 0) * -6px + 12px)
+        16px rgba(0, 0, 0, 0.3);
+
+    border-radius: 0.5em;
+    transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, border-radius 0.25s ease-out;
 }
 
 .team-name {
@@ -163,14 +178,23 @@ main {
     }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
     .title-logo {
         width: 90vw;
+    }
+    .team-card {
+        max-width: 250px;
+    }
+    .team-card .team-pfp {
+        width: 30vw;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .team-card {
+        transform: none;
+    }
+    .team-card:hover .team-pfp {
         transform: none;
     }
 }
